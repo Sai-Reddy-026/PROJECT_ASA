@@ -1,0 +1,22 @@
+{
+  "name": "asa-security-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "dev:backend": "node scripts/dev.mjs --backend",
+    "build": "npm --workspace=frontend run build",
+    "typecheck": "npm --workspace=frontend run typecheck",
+    "start": "node scripts/dev.mjs --start",
+    "test": "backend/.venv/bin/python -m pytest backend/tests -c backend/pyproject.toml -v",
+    "migrate:mongo": "backend/.venv/bin/python scripts/migrate_sqlite_to_mongodb.py"
+  }
+}
